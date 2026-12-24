@@ -5,6 +5,12 @@ export interface LabDefinition {
   category: string;
   summary: string;
   howItWorks: string[];
+  externalDemo?: {
+    name: string;
+    url: string;
+    scope: string;
+    impact: string;
+  };
   mitigation: string[];
   references: { title: string; url: string }[];
 }
@@ -65,6 +71,46 @@ export const LABS = [
         title:
           "Aviatrix: ClickFix Campaign — Fake Cloudflare (macOS & Windows)",
         url: "https://aviatrix.ai/threat-research-center/clickfix-campaign-fake-cloudflare-macos-windows-2026-33466/",
+      },
+    ],
+  },
+  {
+    vulnSlug: "git-exposure",
+    labSlug: "citrus-market",
+    title: "Exposed .git Directory: Citrus Market",
+    category: "Web Security / Information Disclosure",
+    summary:
+      "An exposed .git directory can reveal source code and earlier versions of a website. Explore three snapshots of Citrus Market, from a simple landing page to a working juice store.",
+    howItWorks: [
+      "A deployment copies the entire project into a public web directory, including the hidden .git folder.",
+      "The web server serves Git files directly, even when directory listings are disabled.",
+      "A readable HEAD file may reveal the active branch. Recovering past versions also requires the Git objects that store commits and file contents.",
+    ],
+    externalDemo: {
+      name: "Citrus Market",
+      url: "https://citrus-market-lab.avv-e98.workers.dev/",
+      scope:
+        "Only the linked Citrus Market lab is in scope. It serves a static training dataset with three commits and four storefront files. The live portfolio and other sites are outside the exercise.",
+      impact:
+        "With enough Git objects, a visitor could read server code and recover files deleted from the current release. A password or API key removed in a later commit may still work until its owner revokes it.",
+    },
+    mitigation: [
+      "Publish only the files the site needs. Check the release package for Git metadata before deployment.",
+      "Block access to .git paths at both the web server and CDN. Verify that requests return no repository content.",
+      "If a leak occurred, remove the exposed files, purge cached copies, review access logs, and revoke or rotate any exposed credentials.",
+    ],
+    references: [
+      {
+        title: "Git repository layout",
+        url: "https://git-scm.com/docs/gitrepository-layout",
+      },
+      {
+        title: "Git bundles and offline clones",
+        url: "https://git-scm.com/docs/git-bundle",
+      },
+      {
+        title: "GitHub: Removing sensitive data from a repository",
+        url: "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository",
       },
     ],
   },

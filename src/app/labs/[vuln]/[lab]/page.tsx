@@ -1,4 +1,9 @@
-import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react";
+import {
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  ArrowUpRightIcon,
+  DownloadIcon,
+} from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -55,10 +60,14 @@ async function LabBriefingContent({ params }: LabPageProps) {
     notFound();
   }
 
+  const external = "externalDemo" in entry ? entry.externalDemo : undefined;
   const demoHref = `/labs/${entry.vulnSlug}/${entry.labSlug}/demo`;
 
+  const demoClassName =
+    "group inline-flex min-h-12 w-fit items-center gap-4 border border-red-500/70 px-5 font-mono text-sm text-red-500 transition-colors hover:border-red-500 hover:bg-red-500/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red-500";
+
   return (
-    <article className="grid gap-8">
+    <article className="grid min-w-0 gap-8">
       <Link
         href="/labs"
         className="inline-flex w-fit items-center gap-2 text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red-500"
@@ -77,16 +86,15 @@ async function LabBriefingContent({ params }: LabPageProps) {
         <p className="text-sm leading-6 text-muted-foreground">
           {entry.summary}
         </p>
-        <Link
-          href={demoHref}
-          className="group inline-flex min-h-12 w-fit items-center gap-4 border border-red-500/70 px-5 font-mono text-sm text-red-500 transition-colors hover:border-red-500 hover:bg-red-500/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red-500"
-        >
-          Open demo
-          <ArrowRightIcon
-            aria-hidden="true"
-            className="size-4 transition-transform group-hover:translate-x-1"
-          />
-        </Link>
+        {!external && (
+          <Link href={demoHref} className={demoClassName}>
+            Open demo
+            <ArrowRightIcon
+              aria-hidden="true"
+              className="size-4 transition-transform group-hover:translate-x-1"
+            />
+          </Link>
+        )}
       </header>
 
       <aside
@@ -97,15 +105,14 @@ async function LabBriefingContent({ params }: LabPageProps) {
           Safe scope boundary
         </p>
         <p className="mt-1 text-muted-foreground">
-          This is a benign educational simulation for security awareness and
-          defensive research. The site does not execute commands or establish
-          remote access.
+          {external?.scope ??
+            "This is a benign educational simulation for security awareness and defensive research. The site does not execute commands or establish remote access."}
         </p>
       </aside>
 
       <section aria-labelledby="how-it-works">
         <h2 id="how-it-works" className="font-heading text-xl font-semibold">
-          How It Works
+          {external ? "What Causes the Exposure?" : "How It Works"}
         </h2>
         <ol className="mt-3 grid list-inside list-decimal gap-2 text-sm leading-6 text-muted-foreground">
           {entry.howItWorks.map((step) => (
@@ -113,6 +120,29 @@ async function LabBriefingContent({ params }: LabPageProps) {
           ))}
         </ol>
       </section>
+
+      {external && (
+        <section aria-labelledby="impact" className="grid gap-3">
+          <h2 id="impact" className="font-heading text-xl font-semibold">
+            Potential Impact
+          </h2>
+          <p className="text-sm leading-6 text-muted-foreground">
+            {external.impact}
+          </p>
+          <a
+            href={external.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={demoClassName}
+          >
+            Open {external.name}
+            <span className="sr-only"> (opens in a new tab)</span>
+            <ArrowUpRightIcon aria-hidden="true" className="size-4" />
+          </a>
+        </section>
+      )}
+
+      {entry.labSlug === "citrus-market" && <CitrusHistoryExercise />}
 
       <section aria-labelledby="mitigation">
         <h2 id="mitigation" className="font-heading text-xl font-semibold">
@@ -145,6 +175,47 @@ async function LabBriefingContent({ params }: LabPageProps) {
         </ul>
       </section>
     </article>
+  );
+}
+
+function CitrusHistoryExercise() {
+  return (
+    <section aria-labelledby="history" className="grid min-w-0 gap-3">
+      <h2 id="history" className="font-heading text-xl font-semibold">
+        Inspect the Three Commits
+      </h2>
+      <p className="text-sm leading-6 text-muted-foreground">
+        Tools such as <code>git-dumper</code> can reconstruct a repository from
+        accessible Git files. This exercise gives you the same training history
+        in a Git bundle so you can inspect it offline.
+      </p>
+      <a
+        href="/labs/citrus-market.bundle"
+        download
+        className="inline-flex w-fit items-center gap-2 text-sm text-red-500 underline underline-offset-4 hover:text-red-400 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red-500"
+      >
+        <DownloadIcon aria-hidden="true" className="size-4" />
+        Download citrus-market.bundle
+      </a>
+      <p className="text-sm leading-6 text-muted-foreground">
+        In the folder where you saved the bundle, run these commands with Git.
+        Which commit introduced the shopping basket?
+      </p>
+      <pre className="whitespace-pre-wrap break-words border border-border bg-muted/50 p-4 font-mono text-xs leading-6 sm:text-sm">
+        <code>{`git clone ./citrus-market.bundle shop
+git -C shop log --oneline --stat`}</code>
+      </pre>
+      <details className="text-sm leading-6">
+        <summary className="w-fit cursor-pointer font-medium underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red-500">
+          Check your answer
+        </summary>
+        <p className="mt-2 text-muted-foreground">
+          Commit <code>2059ae8</code> added the basket and totals. The previous
+          commit, <code>707b1ea</code>, already had the catalog and ingredient
+          search. Both versions are still readable in the history.
+        </p>
+      </details>
+    </section>
   );
 }
 
