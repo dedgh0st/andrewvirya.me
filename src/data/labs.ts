@@ -15,6 +15,8 @@ export interface LabDefinition {
   references: { title: string; url: string }[];
 }
 
+export const GIT_DUMPER_URL = "https://github.com/arthaud/git-dumper";
+
 export const LABS = [
   {
     vulnSlug: "clickjacking",
@@ -106,7 +108,7 @@ export const LABS = [
       },
       {
         title: "git-dumper",
-        url: "https://github.com/arthaud/git-dumper",
+        url: GIT_DUMPER_URL,
       },
       {
         title: "GitHub: Removing sensitive data from a repository",

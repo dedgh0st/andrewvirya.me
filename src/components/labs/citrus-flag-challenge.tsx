@@ -3,6 +3,7 @@
 import { type FormEvent, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { GIT_DUMPER_URL } from "@/data/labs";
 
 const flagDigest =
   "f866998238fac60c15b2c87fcd159af6f214a1f557d57479cab66e16d9695885";
@@ -51,6 +52,24 @@ export default function CitrusFlagChallenge() {
         <label htmlFor="citrus-flag" className="text-sm leading-6">
           What is the flag found in the extracted repository?
         </label>
+        <details className="text-sm leading-6">
+          <summary className="w-fit cursor-pointer font-mono text-red-500 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red-500">
+            Hint
+          </summary>
+          <p className="mt-2 border-l-2 border-red-500/40 pl-3 text-muted-foreground">
+            The Citrus Market training files recovered with{" "}
+            <a
+              href={GIT_DUMPER_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-red-500 underline underline-offset-4 hover:text-red-400 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red-500"
+            >
+              git-dumper
+            </a>{" "}
+            can differ from the files your browser loads. Look for a comment in
+            the code that updates the cart.
+          </p>
+        </details>
         <div className="flex flex-col gap-2 sm:flex-row">
           <Input
             id="citrus-flag"
