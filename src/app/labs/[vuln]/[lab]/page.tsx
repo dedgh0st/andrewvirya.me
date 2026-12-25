@@ -1,13 +1,9 @@
-import {
-  ArrowLeftIcon,
-  ArrowRightIcon,
-  ArrowUpRightIcon,
-  DownloadIcon,
-} from "lucide-react";
+import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import CitrusFlagChallenge from "@/components/labs/citrus-flag-challenge";
 import LabsHeader from "@/components/labs/labs-header";
 import { getLab, LABS } from "@/data/labs";
 
@@ -142,7 +138,7 @@ async function LabBriefingContent({ params }: LabPageProps) {
         </section>
       )}
 
-      {entry.labSlug === "citrus-market" && <CitrusHistoryExercise />}
+      {entry.labSlug === "citrus-market" && <CitrusFlagChallenge />}
 
       <section aria-labelledby="mitigation">
         <h2 id="mitigation" className="font-heading text-xl font-semibold">
@@ -175,47 +171,6 @@ async function LabBriefingContent({ params }: LabPageProps) {
         </ul>
       </section>
     </article>
-  );
-}
-
-function CitrusHistoryExercise() {
-  return (
-    <section aria-labelledby="history" className="grid min-w-0 gap-3">
-      <h2 id="history" className="font-heading text-xl font-semibold">
-        Inspect the Three Commits
-      </h2>
-      <p className="text-sm leading-6 text-muted-foreground">
-        Tools such as <code>git-dumper</code> can reconstruct a repository from
-        accessible Git files. This exercise gives you the same training history
-        in a Git bundle so you can inspect it offline.
-      </p>
-      <a
-        href="/labs/citrus-market.bundle"
-        download
-        className="inline-flex w-fit items-center gap-2 text-sm text-red-500 underline underline-offset-4 hover:text-red-400 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red-500"
-      >
-        <DownloadIcon aria-hidden="true" className="size-4" />
-        Download citrus-market.bundle
-      </a>
-      <p className="text-sm leading-6 text-muted-foreground">
-        In the folder where you saved the bundle, run these commands with Git.
-        Which commit introduced the shopping basket?
-      </p>
-      <pre className="whitespace-pre-wrap break-words border border-border bg-muted/50 p-4 font-mono text-xs leading-6 sm:text-sm">
-        <code>{`git clone ./citrus-market.bundle shop
-git -C shop log --oneline --stat`}</code>
-      </pre>
-      <details className="text-sm leading-6">
-        <summary className="w-fit cursor-pointer font-medium underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red-500">
-          Check your answer
-        </summary>
-        <p className="mt-2 text-muted-foreground">
-          Commit <code>2059ae8</code> added the basket and totals. The previous
-          commit, <code>707b1ea</code>, already had the catalog and ingredient
-          search. Both versions are still readable in the history.
-        </p>
-      </details>
-    </section>
   );
 }
 

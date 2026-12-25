@@ -80,7 +80,7 @@ export const LABS = [
     title: "Exposed .git Directory: Citrus Market",
     category: "Web Security / Information Disclosure",
     summary:
-      "An exposed .git directory can reveal source code and earlier versions of a website. Explore three snapshots of Citrus Market, from a simple landing page to a working juice store.",
+      "An exposed .git directory can reveal source code and earlier versions of a website. Find the flag hidden in the source code of the Citrus Market training repository.",
     howItWorks: [
       "A deployment copies the entire project into a public web directory, including the hidden .git folder.",
       "The web server serves Git files directly, even when directory listings are disabled.",
@@ -105,8 +105,8 @@ export const LABS = [
         url: "https://git-scm.com/docs/gitrepository-layout",
       },
       {
-        title: "Git bundles and offline clones",
-        url: "https://git-scm.com/docs/git-bundle",
+        title: "git-dumper",
+        url: "https://github.com/arthaud/git-dumper",
       },
       {
         title: "GitHub: Removing sensitive data from a repository",
