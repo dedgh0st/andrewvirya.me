@@ -10,6 +10,7 @@ export default function SiteIntegrations() {
   const pathname = usePathname();
 
   if (
+    pathname === "/social-cards" ||
     pathname === "/password-tools" ||
     pathname.startsWith("/password-tools/") ||
     (pathname.startsWith("/labs/") && pathname.endsWith("/demo"))

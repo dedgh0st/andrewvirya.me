@@ -3,6 +3,7 @@ import {
   BugIcon,
   CalendarDaysIcon,
   CrosshairIcon,
+  ImagesIcon,
   KeyRoundIcon,
   RadarIcon,
 } from "lucide-react";
@@ -31,6 +32,23 @@ import { CERTIFICATIONS } from "@/data/certifications";
 import { CTF_PLATFORMS } from "@/data/ctfPlatforms";
 import { NAVIGATION } from "@/data/navigations";
 import { SOCIALS } from "@/data/socials";
+
+const tools = [
+  {
+    href: "/social-cards",
+    name: "Social Card Generator",
+    icon: ImagesIcon,
+    description:
+      "Turn an article link or your own cover into an Instagram Story or post. No account or credit card needed.",
+  },
+  {
+    href: "/password-tools",
+    name: "Password Tools",
+    icon: KeyRoundIcon,
+    description:
+      "Check passwords against known breaches and generate strong passwords locally. No credit card or personal information required.",
+  },
+];
 
 export default function Home() {
   return (
@@ -195,37 +213,35 @@ export default function Home() {
             <Link href="#tools">
               <H2 className="underline underline-offset-4">Tools</H2>
             </Link>
-            <ul className="w-full">
-              <li>
-                <Card className="border-border bg-card py-0 shadow-none ring-1 ring-foreground/10">
-                  <CardContent className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:justify-between">
-                    <div className="space-y-2">
-                      <Link
-                        href="/password-tools"
-                        className="inline-flex items-center gap-2 font-heading text-sm font-semibold underline underline-offset-4 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+            <ul className="grid w-full gap-4">
+              {tools.map(({ href, name, icon: Icon, description }) => (
+                <li key={href}>
+                  <Card className="border-border bg-card py-0 shadow-none ring-1 ring-foreground/10">
+                    <CardContent className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:justify-between">
+                      <div className="space-y-2">
+                        <Link
+                          href={href}
+                          className="inline-flex items-center gap-2 font-heading text-sm font-semibold underline underline-offset-4 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+                        >
+                          <Icon aria-hidden="true" className="size-4" />
+                          {name}
+                        </Link>
+                        <P className="text-muted-foreground">{description}</P>
+                      </div>
+                      <Button
+                        variant="outline"
+                        className="w-full sm:w-auto"
+                        asChild
                       >
-                        <KeyRoundIcon aria-hidden="true" className="size-4" />
-                        Password Tools
-                      </Link>
-                      <P className="text-muted-foreground">
-                        Check passwords against known breaches and generate
-                        strong passwords locally. No credit card or personal
-                        information required.
-                      </P>
-                    </div>
-                    <Button
-                      variant="outline"
-                      className="w-full sm:w-auto"
-                      asChild
-                    >
-                      <Link href="/password-tools">
-                        Open tool
-                        <ArrowRightIcon aria-hidden="true" />
-                      </Link>
-                    </Button>
-                  </CardContent>
-                </Card>
-              </li>
+                        <Link href={href}>
+                          Open tool
+                          <ArrowRightIcon aria-hidden="true" />
+                        </Link>
+                      </Button>
+                    </CardContent>
+                  </Card>
+                </li>
+              ))}
             </ul>
           </section>
         </Reveal>
