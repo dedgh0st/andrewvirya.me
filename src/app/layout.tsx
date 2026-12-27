@@ -1,7 +1,9 @@
-import { GoogleAnalytics, GoogleTagManager } from "@next/third-parties/google";
+import { GoogleTagManager } from "@next/third-parties/google";
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, JetBrains_Mono } from "next/font/google";
+import { ThemeProvider } from "next-themes";
+import { PROFILE_URLS } from "@/data/socials";
 import "./globals.css";
 import PageTransition from "@/components/page-transition";
 import SiteIntegrations from "@/components/site-integrations";
@@ -39,25 +41,14 @@ const personJsonLd = {
   alternateName: "dedgh0st",
   chineseName: "陈浩鑫",
   url: "https://andrewvirya.me",
-  sameAs: [
-    "https://linkedin.com/in/andrew-virya-victorio",
-    "https://github.com/dedgh0st",
-    "https://gravatar.com/andrewvirya",
-    "https://instagram.com/avv_210",
-    "https://x.com/avv_210",
-    "https://medium.com/@dedgh0st",
-    "https://www.tiktok.com/@andrewvirya",
-    "https://tryhackme.com/p/dedgh0st",
-    "https://profile.hackthebox.com/profile/019e8001-428b-707f-9de5-38f47a199e8e",
-    "https://www.root-me.org/dedgh0st?lang=en#a4da3ae0a561b5a1af81129c4f421e28",
-    "https://ratctf.com/users/dedgh0st",
-  ],
+  sameAs: PROFILE_URLS,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={cn(
         "h-full",
         "antialiased",
@@ -70,11 +61,18 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script id="person-jsonld" type="application/ld+json">
           {JSON.stringify(personJsonLd)}
         </script>
-        <SiteIntegrations />
-        <PageTransition>{children}</PageTransition>
-        <Analytics />
-        <GoogleTagManager gtmId="GTM-TLLMKK2P" />
-        <Toaster position="top-right" richColors />
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="light"
+          enableSystem={false}
+          disableTransitionOnChange
+        >
+          <SiteIntegrations />
+          <PageTransition>{children}</PageTransition>
+          <Analytics />
+          <GoogleTagManager gtmId="GTM-TLLMKK2P" />
+          <Toaster position="top-right" richColors />
+        </ThemeProvider>
       </body>
     </html>
   );

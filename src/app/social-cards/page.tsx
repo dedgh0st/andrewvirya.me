@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Source_Serif_4 } from "next/font/google";
+import SiteShell from "@/components/layout/site-shell";
+import ToolHeading from "@/components/tools/tool-heading";
 import SocialCardEditor from "./social-card-editor";
 
 const editorial = Source_Serif_4({
@@ -22,8 +24,13 @@ export const metadata: Metadata = {
 
 export default function SocialCardsPage() {
   return (
-    <div className={editorial.variable}>
-      <SocialCardEditor />
-    </div>
+    <SiteShell wide>
+      <section className="space-y-4">
+        <ToolHeading title="Social Card Generator" />
+        <div className={editorial.variable}>
+          <SocialCardEditor />
+        </div>
+      </section>
+    </SiteShell>
   );
 }

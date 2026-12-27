@@ -2,8 +2,8 @@
 
 import { CheckIcon, XIcon } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
 import { useState } from "react";
+import { SimulationHeader } from "@/components/labs/labs-header";
 
 const BENIGN_COMMAND = `powershell -NoProfile -Command "Start-Process 'https://www.youtube.com/watch?v=dQw4w9WgXcQ'" # "I am not a robot - Verification ID: 2327"`;
 
@@ -43,22 +43,12 @@ export default function ClickFixDemo({
   }
 
   return (
-    <main className="min-h-screen bg-white px-4 pb-28 pt-24 font-sans text-[#202124] sm:px-8">
-      <div className="fixed inset-x-0 top-0 z-70 flex min-h-12 flex-wrap items-center gap-x-2 gap-y-1 border-b border-[#e5e5e5] bg-[#fff7ed] px-4 py-2 text-xs leading-5 text-[#713f12] shadow-sm sm:px-6">
-        <strong className="font-semibold tracking-wide">
-          EDUCATIONAL SIMULATION
-        </strong>
-        <span aria-hidden="true">—</span>
-        <span>andrewvirya.me/labs</span>
-        <span aria-hidden="true">|</span>
-        <span>Benign Rickroll PoC (No Malicious Payload)</span>
-        <span aria-hidden="true">|</span>
-        <Link
+    <main className="min-h-screen bg-white px-4 pb-28 pt-32 sm:pt-24 font-sans text-[#202124] sm:px-8">
+      <div className="fixed inset-x-0 top-0 z-70">
+        <SimulationHeader
           href={briefingHref}
-          className="font-semibold underline underline-offset-2 hover:text-[#431407] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f38020]"
-        >
-          Back to Lab Briefing
-        </Link>
+          description="Benign Rickroll PoC (no malicious payload)"
+        />
       </div>
 
       <section className="mx-auto grid w-full max-w-3xl gap-8 pt-8 sm:pt-12">

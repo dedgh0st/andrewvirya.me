@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import ClickFixDemo from "@/components/labs/clickfix-demo";
+import { SimulationHeader } from "@/components/labs/labs-header";
 import { getLab, LABS } from "@/data/labs";
 
 type DemoPageProps = {
@@ -67,22 +67,12 @@ async function LabDemoContent({ params }: DemoPageProps) {
 
 function LabDemoFallback() {
   return (
-    <main className="min-h-screen bg-white px-4 pb-28 pt-24 font-sans text-[#202124] sm:px-8">
-      <div className="fixed inset-x-0 top-0 z-70 flex min-h-12 flex-wrap items-center gap-x-2 gap-y-1 border-b border-[#e5e5e5] bg-[#fff7ed] px-4 py-2 text-xs leading-5 text-[#713f12] shadow-sm sm:px-6">
-        <strong className="font-semibold tracking-wide">
-          EDUCATIONAL SIMULATION
-        </strong>
-        <span aria-hidden="true">—</span>
-        <span>andrewvirya.me/labs</span>
-        <span aria-hidden="true">|</span>
-        <span>Benign Rickroll PoC (No Malicious Payload)</span>
-        <span aria-hidden="true">|</span>
-        <Link
-          href="/labs"
-          className="font-semibold underline underline-offset-2 hover:text-[#431407] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f38020]"
-        >
-          Back to Labs
-        </Link>
+    <main className="min-h-screen bg-white px-4 pb-28 pt-32 sm:pt-24 font-sans text-[#202124] sm:px-8">
+      <div className="fixed inset-x-0 top-0 z-70">
+        <SimulationHeader
+          href="/labs/clickfix/captcha-verification"
+          description="Benign Rickroll PoC (no malicious payload)"
+        />
       </div>
 
       <section

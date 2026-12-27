@@ -15,8 +15,10 @@ export default function Reveal({
   return (
     <motion.div
       className="w-full"
-      initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
-      whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
+      initial={false}
+      whileInView={
+        shouldReduceMotion ? undefined : { opacity: [0, 1], y: [10, 0] }
+      }
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.45, delay, ease: [0.22, 1, 0.36, 1] }}
     >

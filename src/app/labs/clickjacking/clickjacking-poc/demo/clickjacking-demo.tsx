@@ -1,7 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { SimulationHeader } from "@/components/labs/labs-header";
 
 const targetOrigins = new Set([
   "https://clickjacking-poc.andrewvirya.me",
@@ -135,10 +135,7 @@ export default function ClickjackingDemo() {
     layout && cardTop !== null
       ? Math.max(
           decoyCardBaseHeight,
-          layout.buttonRect.y -
-            cardTop +
-            layout.buttonRect.height +
-            32,
+          layout.buttonRect.y - cardTop + layout.buttonRect.height + 32,
         )
       : decoyCardBaseHeight;
   const cardStyle =
@@ -174,27 +171,20 @@ export default function ClickjackingDemo() {
 
   return (
     <main className="min-h-svh text-[#202124]">
-      <header className="relative z-10 flex min-h-15 items-center gap-5 border-b border-[#d9dcdf] bg-white px-6 py-2 max-[700px]:flex-wrap max-[700px]:gap-x-4 max-[700px]:gap-y-1 max-[700px]:px-4">
-        <Link
-          className="inline-flex min-h-10 shrink-0 items-center gap-2 text-[#202124] no-underline hover:underline hover:underline-offset-[3px] focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[#1a73e8]"
-          href="/labs/clickjacking/clickjacking-poc"
-        >
-          <span aria-hidden="true">←</span>
-          Back to lab
-        </Link>
-        <p className="m-0 flex-1 text-[14px] leading-[1.4] text-[#4b5055] max-[700px]:order-2 max-[700px]:basis-full max-[700px]:text-[13px]">
-          Educational simulation — UI redressing demo
-        </p>
-        <label className="inline-flex min-h-10 shrink-0 cursor-pointer items-center gap-2 text-sm text-[#202124] max-[700px]:ml-auto">
+      <SimulationHeader
+        href="/labs/clickjacking/clickjacking-poc"
+        description="UI redressing demo"
+      >
+        <label className="ml-auto inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-2 text-sm">
           <input
             checked={xRayMode}
             onChange={(event) => setXRayMode(event.target.checked)}
-            className="m-0 size-4 accent-[#3c4043] focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[#1a73e8]"
+            className="m-0 size-4 accent-primary focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[#1a73e8]"
             type="checkbox"
           />
           <span>X-Ray Mode</span>
         </label>
-      </header>
+      </SimulationHeader>
 
       <section
         aria-label="Clickjacking demonstration"

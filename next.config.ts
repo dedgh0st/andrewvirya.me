@@ -4,6 +4,9 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   reactCompiler: true,
+  async redirects() {
+    return [{ source: "/about", destination: "/who-am-i", permanent: true }];
+  },
   async headers() {
     return [
       {

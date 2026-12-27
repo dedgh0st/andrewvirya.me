@@ -1,6 +1,6 @@
 import Link from "next/link";
+import { Button } from "@/components/ui/button";
 import type { NavigationProps } from "@/type/navigationProps";
-import { Button } from "./ui/button";
 
 const Navigation = ({ name, href }: NavigationProps) => {
   return (

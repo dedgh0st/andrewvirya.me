@@ -1,0 +1,147 @@
+import assert from "node:assert/strict";
+import { after, before, test } from "node:test";
+import { chromium } from "playwright-core";
+
+// Run against a running site with pnpm test:e2e. Uses the installed Chrome.
+const baseURL = process.env.TEST_BASE_URL || "http://localhost:3000";
+let browser;
+before(async () => {
+  browser = await chromium.launch({ channel: "chrome" });
+});
+after(async () => browser?.close());
+
+async function open(t, path) {
+  const page = await browser.newPage({
+    baseURL,
+    reducedMotion: "reduce",
+    viewport: { width: 390, height: 844 },
+  });
+  page.setDefaultTimeout(15000);
+  const errors = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  t.after(async () => {
+    await page.close();
+    assert.deepEqual(errors, []);
+  });
+  const response = await page.goto(path, { waitUntil: "domcontentloaded" });
+  assert.equal(response.status(), 200);
+  return page;
+}
+
+test("profile and tools open in the same tab, with one link per tool", async (t) => {
+  const page = await open(t, "/");
+  const nav = page.getByRole("navigation", { name: "Main navigation" });
+  await nav.getByText("# whoami").click();
+  await page.waitForURL("**/who-am-i");
+  await nav.getByText("# tools").click();
+  await page.waitForURL("**/#tools");
+  await page.locator("#tools").waitFor();
+  assert.deepEqual(
+    await page
+      .locator("#tools a[href^='/']")
+      .evaluateAll((links) => links.map((link) => link.pathname)),
+    ["/social-cards", "/password-tools"],
+  );
+  await page.getByRole("link", { name: "Social Card Generator" }).click();
+  await page.waitForURL("**/social-cards");
+  await page.locator("#preview canvas").waitFor();
+});
+
+test("the old profile URL redirects and the sitemap contains the public tools", async (t) => {
+  const page = await open(t, "/about");
+  assert.equal(new URL(page.url()).pathname, "/who-am-i");
+  const response = await page.request.get("/sitemap.xml");
+  assert.equal(response.status(), 200);
+  const paths = Array.from(
+    (await response.text()).matchAll(/<loc>([^<]+)<\/loc>/g),
+    (m) => new URL(m[1]).pathname,
+  );
+  for (const path of ["/who-am-i", "/social-cards", "/password-tools"])
+    assert.ok(paths.includes(path), path);
+  assert.ok(!paths.includes("/about"));
+});
+
+test("lab briefings link forward and back", async (t) => {
+  const first = "/labs/clickjacking/clickjacking-poc";
+  const page = await open(t, first);
+  const nav = page.getByRole("navigation", { name: "More labs" });
+  await nav.getByRole("link", { name: /Next lab/ }).click();
+  await page.waitForURL(
+    (url) =>
+      url.pathname !== first &&
+      url.pathname.startsWith("/labs/") &&
+      !url.pathname.endsWith("/demo"),
+  );
+  await nav.getByRole("link", { name: /Previous lab/ }).click();
+  await page.waitForURL(`**${first}`);
+});
+
+test("password generator deep link works and switching tabs updates the URL", async (t) => {
+  const page = await open(t, "/password-tools?tab=generate");
+  await page.getByRole("button", { name: /^Generate password$/i }).click();
+  assert.equal(
+    await page.locator("#pass-gen-output").evaluate((el) => el.value.length),
+    20,
+  );
+  await page.getByRole("tab", { name: "Check" }).click();
+  await page.waitForURL("**/password-tools");
+  await page.getByRole("tab", { name: "Generate" }).click();
+  await page.waitForURL("**/password-tools?tab=generate");
+  await page.reload({ waitUntil: "domcontentloaded" });
+  assert.equal(await page.locator("#pass-gen-output").inputValue(), "");
+});
+
+async function sendImage(target, action) {
+  await target.evaluate(async (el, action) => {
+    const image = document.createElement("canvas");
+    const blob = await new Promise((resolve) => image.toBlob(resolve));
+    const data = new DataTransfer();
+    data.items.add(new File([blob], "cover.png", { type: blob.type }));
+    const options = { bubbles: true, cancelable: true };
+    if (action === "paste") {
+      el.dispatchEvent(
+        new ClipboardEvent("paste", { ...options, clipboardData: data }),
+      );
+    } else {
+      for (const type of ["dragover", "drop"])
+        el.dispatchEvent(
+          new DragEvent(type, { ...options, dataTransfer: data }),
+        );
+    }
+  }, action);
+}
+
+test("pasting and dropping covers works, only style choices persist", async (t) => {
+  const page = await open(t, "/social-cards");
+  const button = (name) =>
+    page.getByRole("button", { name, exact: typeof name === "string" });
+  await page.waitForFunction(() =>
+    localStorage.getItem("social-cards:preferences"),
+  );
+  await sendImage(page.locator("#link"), "paste");
+  await button("Replace cover").waitFor();
+  await button("Remove cover").click();
+  await button("Upload cover").waitFor();
+  await sendImage(page.locator("#preview canvas"), "drop");
+  await button("Replace cover").waitFor();
+  await page.locator("#title").fill("Private draft");
+  const choices = [/^Story/, "Modern", "Ink"];
+  for (const name of choices) await button(name).click();
+  await page.waitForFunction(
+    () =>
+      JSON.parse(localStorage.getItem("social-cards:preferences"))?.theme ===
+      "Ink",
+  );
+  assert.deepEqual(
+    await page.evaluate(() =>
+      JSON.parse(localStorage.getItem("social-cards:preferences")),
+    ),
+    { format: "Story", typeface: "Modern", theme: "Ink" },
+  );
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await page.locator("#preview canvas[height='1920']").waitFor();
+  for (const name of choices)
+    assert.equal(await button(name).getAttribute("aria-pressed"), "true");
+  assert.equal(await page.locator("#title").inputValue(), "");
+  await button("Upload cover").waitFor();
+});
