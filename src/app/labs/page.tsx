@@ -1,3 +1,4 @@
+import { ClipboardIcon, GitBranchIcon, LayersIcon } from "lucide-react";
 import type { Metadata } from "next";
 import DirectoryLink from "@/components/directory-link";
 import { SafetyNote } from "@/components/labs/labs-header";
@@ -5,6 +6,12 @@ import SiteShell from "@/components/layout/site-shell";
 import { H1, P } from "@/components/typography";
 
 import { LABS } from "@/data/labs";
+
+const labIcons = {
+  clickjacking: LayersIcon,
+  clickfix: ClipboardIcon,
+  "git-exposure": GitBranchIcon,
+};
 
 export const metadata: Metadata = {
   title: "Security Labs | andrewvirya.me",
@@ -31,6 +38,7 @@ export default function LabsPage() {
           {LABS.map((lab) => (
             <DirectoryLink
               key={lab.labSlug}
+              icon={labIcons[lab.vulnSlug]}
               href={`/labs/${lab.vulnSlug}/${lab.labSlug}`}
               title={lab.title}
               category={lab.category}

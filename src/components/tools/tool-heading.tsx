@@ -1,3 +1,4 @@
+import { ArrowLeftIcon } from "lucide-react";
 import Link from "next/link";
 import { H1 } from "@/components/typography";
 
@@ -7,9 +8,9 @@ export default function ToolHeading({ title }: { title: string }) {
       <Link
         href="/#tools"
         aria-label="Back to Tools"
-        className="text-[13px] text-muted-foreground hover:text-highlight"
+        className="back-link text-[13px] text-muted-foreground"
       >
-        ← Tools
+        <ArrowLeftIcon size={15} aria-hidden="true" /> Tools
       </Link>
       <H1>{title}</H1>
     </header>

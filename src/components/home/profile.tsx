@@ -1,20 +1,35 @@
-import { CalendarDaysIcon } from "lucide-react";
+import {
+  CalendarDaysIcon,
+  CrosshairIcon,
+  FlagIcon,
+  ScanSearchIcon,
+} from "lucide-react";
 import ResumeDownloadForm from "@/components/resume-download-form";
 import { H1 } from "@/components/typography";
 import { Button } from "@/components/ui/button";
+import WhoamiPrompt from "@/components/whoami-prompt";
 import { QUICK_CALL } from "@/data/navigations";
 
 export default function Profile() {
   return (
     <header id="whoami" className="profile">
-      <div className="prompt">
-        <span>dedgh0st</span>
-        <b>:~$</b> whoami
-      </div>
+      <WhoamiPrompt />
       <H1>Andrew Virya Victorio</H1>
       <p className="roles">
-        <span>Offensive Security Researcher</span> <b>/</b>{" "}
-        <span>Penetration Tester</span> <b>/</b> <span>CTF Player</span>
+        <span>
+          <ScanSearchIcon size={15} aria-hidden="true" />
+          Offensive Security Researcher
+        </span>
+        <b aria-hidden="true">/</b>
+        <span>
+          <CrosshairIcon size={15} aria-hidden="true" />
+          Penetration Tester
+        </span>
+        <b aria-hidden="true">/</b>
+        <span>
+          <FlagIcon size={15} aria-hidden="true" />
+          CTF Player
+        </span>
       </p>
       <div className="profile-actions">
         <ResumeDownloadForm />

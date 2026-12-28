@@ -4,10 +4,12 @@ import {
   ArrowDownIcon,
   ArrowUpIcon,
   ArrowUpRightIcon,
+  BadgeCheckIcon,
   BookOpenTextIcon,
   CalendarDaysIcon,
   CornerDownLeftIcon,
-  FileTextIcon,
+  DicesIcon,
+  FlagIcon,
   MailIcon,
   SearchIcon,
   SunIcon,
@@ -31,14 +33,19 @@ import {
 import { NAVIGATION, QUICK_CALL, TOOLS } from "@/data/navigations";
 
 const pages = [
-  ...NAVIGATION.map(({ name, href }) => ({
+  ...NAVIGATION.map(({ name, href, icon }) => ({
     name: name.replace(/^~?\//, ""),
     href,
+    icon,
   })),
   ...TOOLS,
-  { name: "Generate a password", href: "/password-tools?tab=generate" },
-  { name: "Certifications", href: "/#certifications" },
-  { name: "CTF profiles", href: "/#ctf" },
+  {
+    name: "Generate a password",
+    href: "/password-tools?tab=generate",
+    icon: DicesIcon,
+  },
+  { name: "Certifications", href: "/#certifications", icon: BadgeCheckIcon },
+  { name: "CTF profiles", href: "/#ctf", icon: FlagIcon },
   { name: "Book a call", href: QUICK_CALL, icon: CalendarDaysIcon },
   {
     name: "Send an email",
@@ -48,7 +55,6 @@ const pages = [
   { name: "Switch theme", href: "theme", icon: SunIcon },
 ].map((item) => ({
   ...item,
-  icon: "icon" in item && item.icon ? item.icon : FileTextIcon,
   keywords: TOOLS.some((t) => item.href.startsWith(t.href)) ? "tools" : "",
 }));
 

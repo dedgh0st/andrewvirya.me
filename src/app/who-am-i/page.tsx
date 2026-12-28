@@ -1,9 +1,11 @@
+import { ArrowRightIcon, MailIcon } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import ExternalLink from "@/components/external-link";
 import SiteShell from "@/components/layout/site-shell";
 import { H1, H2, P } from "@/components/typography";
 import { Button } from "@/components/ui/button";
+import WhoamiPrompt from "@/components/whoami-prompt";
 import { MEDIA, PROFESSIONAL_LINKS } from "@/data/socials";
 
 export const metadata: Metadata = {
@@ -17,10 +19,7 @@ export default function AboutPage() {
     <SiteShell>
       <article className="grid gap-12">
         <header className="profile">
-          <div className="prompt">
-            <span>dedgh0st</span>
-            <b>:~$</b> whoami
-          </div>
+          <WhoamiPrompt />
           <H1>Andrew Virya Victorio</H1>
           <P className="mt-4">
             I test web applications and help teams understand what a security
@@ -47,8 +46,9 @@ export default function AboutPage() {
           </P>
           <div className="flex gap-x-6 gap-y-1 flex-wrap items-center text-[13px] text-muted-foreground">
             <ExternalLink href={MEDIA.medium}>Read on Medium</ExternalLink>
-            <Link href="/#certifications" className="hover:text-highlight">
-              View certifications →
+            <Link href="/#certifications" className="forward-link">
+              View certifications{" "}
+              <ArrowRightIcon size={15} aria-hidden="true" />
             </Link>
           </div>
         </section>
@@ -62,7 +62,9 @@ export default function AboutPage() {
             ))}
           </div>
           <Button asChild className="mt-6">
-            <a href="mailto:avv03@protonmail.com">Get in touch</a>
+            <a href="mailto:avv03@protonmail.com">
+              <MailIcon aria-hidden="true" /> Get in touch
+            </a>
           </Button>
         </section>
       </article>

@@ -1,4 +1,4 @@
-import { ArrowUpRightIcon } from "lucide-react";
+import { ArrowUpRightIcon, CalendarIcon } from "lucide-react";
 import ExternalLink from "@/components/external-link";
 import { H2 } from "@/components/typography";
 import { MEDIA } from "@/data/socials";
@@ -37,6 +37,7 @@ export default async function Media() {
             <h3>{title}</h3>
             {subtitle && <p>{subtitle}</p>}
             <time dateTime={published}>
+              <CalendarIcon aria-hidden="true" size={13} />
               {shortDate.format(new Date(published))}
             </time>
           </div>

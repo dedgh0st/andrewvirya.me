@@ -28,6 +28,48 @@ async function open(t, path) {
   return page;
 }
 
+test("section headings keep the root marker and icons stay decorative", async (t) => {
+  const page = await open(t, "/");
+  for (const section of ["writing", "tools", "ctf", "certifications"]) {
+    const marker = page.locator(`#${section} h2 > span[aria-hidden="true"]`);
+    assert.equal(await marker.textContent(), "#");
+    assert.ok(await marker.isVisible());
+  }
+  const icons = page.locator(".roles svg, #tools svg.directory-icon");
+  assert.equal(await icons.count(), 5);
+  assert.ok(
+    await icons.evaluateAll((nodes) =>
+      nodes.every((icon) => icon.getAttribute("aria-hidden") === "true"),
+    ),
+  );
+});
+
+test("motion follows the OS setting and keyboard access works without it", async (t) => {
+  const page = await open(t, "/");
+  const prompt = page.locator(".prompt");
+  const animations = () =>
+    prompt.evaluate((el) => [
+      getComputedStyle(el.querySelector(".prompt-command")).animationName,
+      getComputedStyle(el, "::after").animationName,
+    ]);
+  assert.equal(await prompt.innerText(), "dedgh0st:~$ whoami");
+  assert.deepEqual(await animations(), ["none", "none"]);
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  assert.ok((await animations()).every((name) => name !== "none"));
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  assert.deepEqual(await animations(), ["none", "none"]);
+
+  const certificate = page.locator("#certifications details").first();
+  const summary = certificate.locator("summary");
+  const link = certificate.getByRole("link", { name: "View certificate" });
+  await summary.press("Enter");
+  assert.ok(await link.isVisible());
+  await page.keyboard.press("Tab");
+  assert.ok(await link.evaluate((el) => el === document.activeElement));
+  await summary.press("Space");
+  assert.ok(await link.isHidden());
+});
+
 test("profile and tools open in the same tab, with one link per tool", async (t) => {
   const page = await open(t, "/");
   const nav = page.getByRole("navigation", { name: "Main navigation" });

@@ -1,19 +1,31 @@
+import {
+  BookOpenTextIcon,
+  FlaskConicalIcon,
+  HouseIcon,
+  ImagePlusIcon,
+  KeyRoundIcon,
+  SquareTerminalIcon,
+  WrenchIcon,
+} from "lucide-react";
+
 export const NAVIGATION = [
-  { name: "~/home", href: "/" },
-  { name: "/whoami", href: "/who-am-i" },
-  { name: "/labs", href: "/labs" },
-  { name: "/tools", href: "/#tools" },
-  { name: "/writing", href: "/#writing" },
+  { name: "~/home", href: "/", icon: HouseIcon },
+  { name: "/whoami", href: "/who-am-i", icon: SquareTerminalIcon },
+  { name: "/labs", href: "/labs", icon: FlaskConicalIcon },
+  { name: "/tools", href: "/#tools", icon: WrenchIcon },
+  { name: "/writing", href: "/#writing", icon: BookOpenTextIcon },
 ] as const;
 
 export const TOOLS = [
   {
     name: "Social Card Generator",
+    icon: ImagePlusIcon,
     href: "/social-cards",
     description: "Turn an article link into an Instagram story or post.",
   },
   {
     name: "Password Tools",
+    icon: KeyRoundIcon,
     href: "/password-tools",
     description: "Generate passwords and check for known breaches.",
   },
