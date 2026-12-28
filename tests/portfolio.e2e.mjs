@@ -31,9 +31,9 @@ async function open(t, path) {
 test("profile and tools open in the same tab, with one link per tool", async (t) => {
   const page = await open(t, "/");
   const nav = page.getByRole("navigation", { name: "Main navigation" });
-  await nav.getByText("# whoami").click();
+  await nav.getByText("/whoami").click();
   await page.waitForURL("**/who-am-i");
-  await nav.getByText("# tools").click();
+  await nav.getByText("/tools").click();
   await page.waitForURL("**/#tools");
   await page.locator("#tools").waitFor();
   assert.deepEqual(
@@ -144,4 +144,67 @@ test("pasting and dropping covers works, only style choices persist", async (t) 
     assert.equal(await button(name).getAttribute("aria-pressed"), "true");
   assert.equal(await page.locator("#title").inputValue(), "");
   await button("Upload cover").waitFor();
+});
+
+test("Mono navigation jumps to homepage sections and keeps theme on internal pages", async (t) => {
+  const page = await open(t, "/");
+  const combo = page.getByRole("combobox");
+  await page.getByRole("button", { name: "Quick navigation" }).click();
+  await combo.fill("writing");
+  await combo.press("Enter");
+  await page.waitForURL("**/#writing");
+  await page.waitForFunction(
+    () =>
+      Math.abs(document.querySelector("#writing").getBoundingClientRect().top) <
+      30,
+  );
+  await page.waitForSelector('nav a[href="/#writing"][aria-current="page"]', {
+    state: "attached",
+  });
+  await page.keyboard.press("Control+k");
+  await combo.fill("password");
+  await combo.press("ArrowDown");
+  await combo.press("Enter");
+  await page.waitForURL("**/password-tools?tab=generate");
+  await page.locator("#pass-gen-output").waitFor();
+  const theme = page.getByRole("button", { name: "Switch to light mode" });
+  await theme.click();
+  await page.waitForSelector("html.light");
+  await page
+    .getByRole("navigation", { name: "Main navigation" })
+    .getByText("/whoami")
+    .click();
+  await page.waitForURL("**/who-am-i");
+  await page.waitForSelector("html.light");
+  assert.ok(
+    await page
+      .locator("h1")
+      .evaluate((el) => getComputedStyle(el).fontFamily.includes("Mono")),
+  );
+});
+
+test("media links stay usable even when Medium is offline", async (t) => {
+  const page = await open(t, "/");
+  const feed = page.locator("#writing");
+  assert.equal(
+    await feed
+      .getByRole("link", { name: "Medium", exact: true })
+      .first()
+      .getAttribute("href"),
+    "https://medium.com/@dedgh0st",
+  );
+  const links = await feed.locator("a.post").evaluateAll((els) =>
+    els.map((a) => ({
+      url: a.href,
+      date: a.querySelector("time")?.dateTime,
+      title: a.querySelector("h3")?.textContent,
+    })),
+  );
+  assert.ok(links.length <= 3);
+  assert.equal(new Set(links.map((a) => a.url)).size, links.length);
+  for (const { url, date, title } of links) {
+    assert.equal(new URL(url).protocol, "https:");
+    assert.ok(Number.isFinite(Date.parse(date)));
+    assert.ok(title);
+  }
 });

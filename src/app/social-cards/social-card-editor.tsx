@@ -46,7 +46,7 @@ export default function SocialCardEditor() {
             <CoverInput {...editor.cover} />
           </fieldset>
           <CardDesign {...editor.preferences} />
-          <Button variant="outline" className="min-[821px]:hidden" asChild>
+          <Button variant="outline" asChild>
             <a href="#preview">
               <ArrowUpIcon size={16} aria-hidden="true" />
               Back to preview

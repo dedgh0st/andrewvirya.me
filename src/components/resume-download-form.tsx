@@ -109,9 +109,9 @@ export default function ResumeDownloadForm() {
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogTrigger asChild>
-        <Button className="w-full sm:w-auto">
+        <Button className="w-fit">
           <DownloadIcon />
-          Access My Resume
+          Access résumé
         </Button>
       </DialogTrigger>
       <DialogContent>

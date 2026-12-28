@@ -24,8 +24,8 @@ export const metadata: Metadata = {
 
 export default function SocialCardsPage() {
   return (
-    <SiteShell wide>
-      <section className="space-y-4">
+    <SiteShell>
+      <section className="space-y-7">
         <ToolHeading title="Social Card Generator" />
         <div className={editorial.variable}>
           <SocialCardEditor />

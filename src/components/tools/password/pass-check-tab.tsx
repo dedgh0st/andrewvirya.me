@@ -176,7 +176,7 @@ export default function PassCheckTab() {
             submit.
           </p>
         </div>
-        <ul className="grid gap-3 text-sm text-foreground sm:grid-cols-2">
+        <ul className="grid gap-3 text-sm text-foreground">
           {guidelines.map(({ label, test }) => {
             const passed = password.length > 0 && test(password);
             return (

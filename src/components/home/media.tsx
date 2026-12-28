@@ -1,25 +1,54 @@
-import { P } from "@/components/typography";
+import { ArrowUpRightIcon } from "lucide-react";
+import ExternalLink from "@/components/external-link";
+import { H2 } from "@/components/typography";
 import { MEDIA } from "@/data/socials";
+import { getLatestArticles } from "@/lib/medium";
+import ArticleCover from "./article-cover";
 
-function Channel({ href, children }: { href: string; children: string }) {
+const shortDate = new Intl.DateTimeFormat("en-US", {
+  month: "short",
+  day: "numeric",
+  year: "numeric",
+  timeZone: "UTC",
+});
+
+export default async function Media() {
+  const articles = await getLatestArticles();
   return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="text-blue-600 underline underline-offset-4 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-    >
-      {children}
-    </a>
-  );
-}
-export default function Media() {
-  return (
-    <P className="max-w-prose">
-      I publish CTF write-ups and security breakdowns on{" "}
-      <Channel href={MEDIA.medium}>Medium</Channel> and share short videos on{" "}
-      <Channel href={MEDIA.tiktok}>TikTok</Channel> and{" "}
-      <Channel href={MEDIA.youtube}>YouTube</Channel>.
-    </P>
+    <section id="writing">
+      <div className="section-heading" id="articles-media">
+        <H2>Writing &amp; Media</H2>
+        <div className="media-links">
+          <ExternalLink href={MEDIA.medium}>Medium</ExternalLink>
+          <ExternalLink href={MEDIA.youtube}>YouTube</ExternalLink>
+          <ExternalLink href={MEDIA.tiktok}>TikTok</ExternalLink>
+        </div>
+      </div>
+      {articles.map(({ title, subtitle, image, url, published }) => (
+        <a
+          key={url}
+          href={url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="post"
+        >
+          <ArticleCover src={image} />
+          <div className="post-content">
+            <h3>{title}</h3>
+            {subtitle && <p>{subtitle}</p>}
+            <time dateTime={published}>
+              {shortDate.format(new Date(published))}
+            </time>
+          </div>
+          <ArrowUpRightIcon size={17} aria-hidden="true" />
+        </a>
+      ))}
+      {!articles.length && (
+        <p className="text-muted-foreground">
+          Read my latest security research and CTF write-ups on{" "}
+          <ExternalLink href={MEDIA.medium}>Medium</ExternalLink>
+        </p>
+      )}
+    </section>
   );
 }

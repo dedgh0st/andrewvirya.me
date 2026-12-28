@@ -188,7 +188,7 @@ export default function ClickjackingDemo() {
 
       <section
         aria-label="Clickjacking demonstration"
-        className="relative h-[calc(100svh-60px)] min-h-105 w-full overflow-hidden bg-[#f5f6f7] max-[700px]:h-[calc(100svh-88px)]"
+        className="relative h-[calc(100svh-60px)] min-h-105 w-full overflow-hidden bg-background max-[700px]:h-[calc(100svh-88px)]"
         ref={stageRef}
       >
         <article

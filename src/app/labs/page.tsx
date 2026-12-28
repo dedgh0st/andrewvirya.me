@@ -1,4 +1,3 @@
-import { GitBranchIcon, LayersIcon, MousePointerClickIcon } from "lucide-react";
 import type { Metadata } from "next";
 import DirectoryLink from "@/components/directory-link";
 import { SafetyNote } from "@/components/labs/labs-header";
@@ -16,8 +15,8 @@ export const metadata: Metadata = {
 export default function LabsPage() {
   return (
     <SiteShell>
-      <section className="grid gap-4">
-        <header className="space-y-1">
+      <section className="grid gap-6">
+        <header className="space-y-4">
           <H1>Security Labs</H1>
           <P className="text-muted-foreground">
             Explore safe, isolated demonstrations of techniques seen in the
@@ -28,24 +27,17 @@ export default function LabsPage() {
           These labs contain no malicious payloads or remote-access behavior.
           This site never executes commands on your device.
         </SafetyNote>
-        {LABS.map((lab) => {
-          const Icon =
-            lab.vulnSlug === "clickjacking"
-              ? LayersIcon
-              : lab.vulnSlug === "clickfix"
-                ? MousePointerClickIcon
-                : GitBranchIcon;
-          return (
+        <div>
+          {LABS.map((lab) => (
             <DirectoryLink
               key={lab.labSlug}
               href={`/labs/${lab.vulnSlug}/${lab.labSlug}`}
-              icon={Icon}
               title={lab.title}
               category={lab.category}
               description={lab.summary}
             />
-          );
-        })}
+          ))}
+        </div>
       </section>
     </SiteShell>
   );

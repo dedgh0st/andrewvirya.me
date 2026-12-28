@@ -15,7 +15,7 @@ export function SafetyNote({
       className="flex items-start gap-2 border-l-2 border-primary bg-primary/5 p-4 text-sm"
     >
       <ShieldCheckIcon
-        className="mt-0.5 size-4 shrink-0 text-primary dark:text-red-300"
+        className="mt-0.5 size-4 shrink-0 text-highlight"
         aria-hidden="true"
       />
       <div>
@@ -38,10 +38,10 @@ export function SimulationHeader({
   description: string;
 }) {
   return (
-    <header className="relative z-10 flex min-h-[60px] flex-wrap items-center gap-x-6 gap-y-1 border-b bg-background px-4 py-2 font-sans text-sm text-foreground sm:px-6">
+    <header className="relative z-10 flex min-h-[60px] flex-wrap items-center gap-x-6 gap-y-1 border-b bg-background px-4 py-2 font-mono text-sm text-foreground sm:px-6">
       <Link
         href={href}
-        className="inline-flex min-h-11 items-center gap-2 text-primary underline underline-offset-4 dark:text-primary-foreground"
+        className="inline-flex min-h-11 items-center gap-2 text-highlight underline-offset-4 hover:underline"
       >
         <ArrowLeftIcon size={16} aria-hidden="true" />
         Back to lab

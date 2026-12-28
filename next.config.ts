@@ -19,7 +19,11 @@ const nextConfig: NextConfig = {
     ];
   },
   images: {
-    remotePatterns: [{ protocol: "https", hostname: "cdn.brandfetch.io" }],
+    remotePatterns: [
+      "cdn.brandfetch.io",
+      "cdn-images-1.medium.com",
+      "miro.medium.com",
+    ].map((hostname) => ({ protocol: "https" as const, hostname })),
   },
   turbopack: {
     rules: {

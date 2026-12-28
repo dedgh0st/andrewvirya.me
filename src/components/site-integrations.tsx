@@ -6,7 +6,11 @@ import Script from "next/script";
 import TabTitle from "@/components/tab-title";
 import Terminal from "@/components/terminal";
 
-export default function SiteIntegrations() {
+export default function SiteIntegrations({
+  speedInsights,
+}: {
+  speedInsights: boolean;
+}) {
   const pathname = usePathname();
 
   if (
@@ -29,7 +33,7 @@ Cal.config = Cal.config || {};
 Cal.config.forwardQueryParams = true;
 Cal.ns["quick-call"]("ui", { hideEventTypeDetails: false, layout: "month_view" });`}
       </Script>
-      <SpeedInsights />
+      {speedInsights && <SpeedInsights />}
     </>
   );
 }

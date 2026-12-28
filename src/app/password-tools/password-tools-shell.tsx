@@ -4,7 +4,7 @@ import { ShieldCheckIcon, SparklesIcon } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import PassCheckTab from "@/components/tools/password/pass-check-tab";
 import PassGenTab from "@/components/tools/password/pass-gen-tab";
-import { Card, CardContent } from "@/components/ui/card";
+
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
@@ -20,38 +20,31 @@ export default function PasswordToolsShell() {
   }
 
   return (
-    <div className="space-y-4">
-      <Card>
-        <CardContent>
-          <TooltipProvider delayDuration={300}>
-            <Tabs
-              value={tab}
-              onValueChange={selectTab}
-              className="w-full gap-6"
-            >
-              <TabsList
-                aria-label="Password tools"
-                className="grid w-full grid-cols-2"
-              >
-                <TabsTrigger value="check">
-                  <ShieldCheckIcon aria-hidden="true" />
-                  Check
-                </TabsTrigger>
-                <TabsTrigger value="generate">
-                  <SparklesIcon aria-hidden="true" />
-                  Generate
-                </TabsTrigger>
-              </TabsList>
-              <TabsContent value="check">
-                <PassCheckTab />
-              </TabsContent>
-              <TabsContent value="generate">
-                <PassGenTab />
-              </TabsContent>
-            </Tabs>
-          </TooltipProvider>
-        </CardContent>
-      </Card>
+    <div className="space-y-7">
+      <TooltipProvider delayDuration={300}>
+        <Tabs value={tab} onValueChange={selectTab} className="w-full gap-6">
+          <TabsList
+            aria-label="Password tools"
+            className="grid w-full grid-cols-2 group-data-horizontal/tabs:h-10"
+          >
+            <TabsTrigger value="check">
+              <ShieldCheckIcon aria-hidden="true" />
+              Check
+            </TabsTrigger>
+            <TabsTrigger value="generate">
+              <SparklesIcon aria-hidden="true" />
+              Generate
+            </TabsTrigger>
+          </TabsList>
+          <TabsContent value="check">
+            <PassCheckTab />
+          </TabsContent>
+          <TabsContent value="generate">
+            <PassGenTab />
+          </TabsContent>
+        </Tabs>
+      </TooltipProvider>
+
       <details
         id="privacy-notes"
         className="text-left text-sm text-muted-foreground"
@@ -59,7 +52,7 @@ export default function PasswordToolsShell() {
         <summary className="cursor-pointer py-2 text-sm font-medium transition-colors hover:text-foreground">
           Privacy &amp; security details
         </summary>
-        <div className="space-y-3 border bg-card p-4 leading-relaxed break-words">
+        <div className="space-y-3 border p-4 leading-relaxed break-words">
           <p>
             Plaintext passwords are processed only in your browser. This tool
             does not send them to this site or persist them in browser storage,

@@ -61,10 +61,10 @@ async function LabBriefingContent({ params }: LabPageProps) {
   const demoHref = `/labs/${entry.vulnSlug}/${entry.labSlug}/demo`;
 
   return (
-    <article className="grid min-w-0 gap-10 text-sm">
+    <article className="grid min-w-0 gap-10 text-sm break-words">
       <Link
         href="/labs"
-        className="inline-flex w-fit items-center gap-2 text-sm font-medium text-primary underline underline-offset-4 dark:text-primary-foreground"
+        className="inline-flex w-fit items-center gap-2 text-sm font-medium text-highlight underline-offset-4 hover:underline"
       >
         <ArrowLeftIcon aria-hidden="true" className="size-4" /> Back to Labs
       </Link>
@@ -72,7 +72,7 @@ async function LabBriefingContent({ params }: LabPageProps) {
         <p className="font-mono text-xs text-muted-foreground">
           {entry.category}
         </p>
-        <h1 className="font-heading font-bold text-lg">{entry.title}</h1>
+        <h1 className="page-title">{entry.title}</h1>
         <p className="leading-6">{entry.summary}</p>
         {!external && (
           <Button asChild className="mt-2">
@@ -92,7 +92,7 @@ async function LabBriefingContent({ params }: LabPageProps) {
       <section aria-labelledby="how-it-works">
         <h2
           id="how-it-works"
-          className="font-heading font-bold text-base underline underline-offset-4"
+          className="section-title before:text-highlight before:content-['#']"
         >
           {external ? "What causes the exposure?" : "How it works"}
         </h2>
@@ -107,7 +107,7 @@ async function LabBriefingContent({ params }: LabPageProps) {
         <section aria-labelledby="impact" className="grid gap-3">
           <h2
             id="impact"
-            className="font-heading font-bold text-base underline underline-offset-4"
+            className="section-title before:text-highlight before:content-['#']"
           >
             Potential impact
           </h2>
@@ -127,7 +127,7 @@ async function LabBriefingContent({ params }: LabPageProps) {
       <section aria-labelledby="mitigation">
         <h2
           id="mitigation"
-          className="font-heading font-bold text-base underline underline-offset-4"
+          className="section-title before:text-highlight before:content-['#']"
         >
           Defensive measures
         </h2>
@@ -141,7 +141,7 @@ async function LabBriefingContent({ params }: LabPageProps) {
       <section aria-labelledby="references">
         <h2
           id="references"
-          className="font-heading font-bold text-base underline underline-offset-4"
+          className="section-title before:text-highlight before:content-['#']"
         >
           Research references
         </h2>
@@ -152,7 +152,7 @@ async function LabBriefingContent({ params }: LabPageProps) {
                 href={reference.url}
                 target="_blank"
                 rel="noreferrer"
-                className="text-primary underline underline-offset-4 dark:text-primary-foreground"
+                className="text-highlight underline-offset-4 hover:underline"
               >
                 {reference.title}
               </a>

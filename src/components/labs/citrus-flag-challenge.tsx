@@ -56,7 +56,7 @@ export default function CitrusFlagChallenge() {
           What is the flag found in the extracted repository?
         </label>
         <details className="text-sm leading-6">
-          <summary className="w-fit cursor-pointer font-medium text-primary dark:text-primary-foreground underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red-500">
+          <summary className="w-fit cursor-pointer font-medium text-highlight underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red-500">
             Hint
           </summary>
           <p className="mt-2 border-l-2 border-red-500/40 pl-3 text-muted-foreground">
@@ -65,7 +65,7 @@ export default function CitrusFlagChallenge() {
               href={GIT_DUMPER_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-primary dark:text-primary-foreground underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red-500"
+              className="text-highlight underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red-500"
             >
               git-dumper
             </a>{" "}

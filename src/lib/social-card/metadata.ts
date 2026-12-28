@@ -72,28 +72,83 @@ export function mediumFeed(url: URL) {
   return { url: new URL(`https://medium.com/feed/${path}`), id };
 }
 
-export function feedMetadata(xml: string, id: string) {
-  const { getElementsByTagName, textContent } = DomUtils;
+const { getElementsByTagName, textContent } = DomUtils;
+
+function feedItems(xml: string) {
   const feed = parseDocument(xml, { xmlMode: true });
-  for (const item of getElementsByTagName("item", feed.children)) {
+  return getElementsByTagName("item", feed.children).map((item) => {
     const field = (name: string) =>
-      textContent(getElementsByTagName(name, item.children, false, 1));
-    if (field("guid").split("/").pop() !== id) continue;
-    const body = parseDocument(
-      field("content:encoded") || field("description"),
-    );
-    const intro = getElementsByTagName("p", body.children, true, 1);
-    const cover = getElementsByTagName("img", body.children).find(
-      ({ attribs }) =>
-        attribs.src &&
-        !attribs.src.includes("/_/stat?") &&
-        attribs.width !== "1",
-    );
-    return {
-      title: clean(field("title"), 160),
-      subtitle: clean(textContent(intro)),
-      image: cover?.attribs.src || "",
-      author: clean(field("dc:creator"), 70),
-    };
+      textContent(getElementsByTagName(name, item.children, false, 1)).trim();
+    return { id: field("guid").split("/").pop(), field };
+  });
+}
+
+function readPost({ field }: ReturnType<typeof feedItems>[number]) {
+  const body = parseDocument(field("content:encoded") || field("description"));
+  // Publication feeds often put a cover-only paragraph before the snippet.
+  const intro = getElementsByTagName("p", body.children)
+    .filter((p) => p.attribs.class !== "medium-feed-link")
+    .map((p) => clean(textContent(p)))
+    .find(Boolean);
+  const cover = getElementsByTagName("img", body.children).find(
+    ({ attribs }) =>
+      attribs.src && !attribs.src.includes("/_/stat?") && attribs.width !== "1",
+  );
+  const title = clean(field("title"), 160);
+  return {
+    title,
+    subtitle: intro && intro !== title ? intro : "",
+    image: cover?.attribs.src || "",
+    author: clean(field("dc:creator"), 70),
+  };
+}
+
+export function feedMetadata(xml: string, id: string) {
+  const item = feedItems(xml).find((entry) => entry.id === id);
+  return item && readPost(item);
+}
+
+export type MediumArticle = {
+  url: string;
+  title: string;
+  subtitle: string;
+  image: string;
+  published: string;
+};
+
+function secureURL(value: string) {
+  if (!URL.canParse(value)) return;
+  const url = new URL(value);
+  if (url.protocol === "https:" && !url.username && !url.password && !url.port)
+    return url;
+}
+
+export function recentArticles(xml: string): MediumArticle[] {
+  const articles = new Map<string, MediumArticle>();
+  for (const item of feedItems(xml)) {
+    const url = secureURL(item.field("link"));
+    const timestamp = Date.parse(item.field("pubDate"));
+    if (!url || !Number.isFinite(timestamp)) continue;
+    url.searchParams.delete("source");
+    url.hash = "";
+    const key = item.id || url.href;
+    if (articles.has(key)) continue;
+    const { title, subtitle, image } = readPost(item);
+    if (!title) continue;
+    const cover = secureURL(image);
+    articles.set(key, {
+      title,
+      subtitle,
+      url: url.href,
+      image:
+        cover &&
+        ["cdn-images-1.medium.com", "miro.medium.com"].includes(cover.hostname)
+          ? cover.href
+          : "",
+      published: new Date(timestamp).toISOString(),
+    });
   }
+  return [...articles.values()]
+    .sort((a, b) => b.published.localeCompare(a.published))
+    .slice(0, 3);
 }

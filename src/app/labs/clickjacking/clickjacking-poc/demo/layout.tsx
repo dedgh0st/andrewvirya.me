@@ -21,7 +21,7 @@ export default function ClickjackingDemoLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <div className="isolate min-h-svh w-full bg-[#f5f6f7] font-[Arial,Helvetica,sans-serif] text-[#202124]">
+    <div className="isolate min-h-svh w-full bg-background font-mono text-foreground">
       {children}
     </div>
   );

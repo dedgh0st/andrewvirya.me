@@ -44,6 +44,8 @@ const personJsonLd = {
   sameAs: PROFILE_URLS,
 };
 
+const onVercel = process.env.VERCEL === "1";
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
@@ -63,13 +65,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </script>
         <ThemeProvider
           attribute="class"
-          defaultTheme="light"
+          defaultTheme="dark"
           enableSystem={false}
           disableTransitionOnChange
         >
-          <SiteIntegrations />
+          <SiteIntegrations speedInsights={onVercel} />
           <PageTransition>{children}</PageTransition>
-          <Analytics />
+          {onVercel && <Analytics />}
           <GoogleTagManager gtmId="GTM-TLLMKK2P" />
           <Toaster position="top-right" richColors />
         </ThemeProvider>

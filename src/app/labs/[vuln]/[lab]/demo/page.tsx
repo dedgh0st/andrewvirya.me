@@ -67,7 +67,7 @@ async function LabDemoContent({ params }: DemoPageProps) {
 
 function LabDemoFallback() {
   return (
-    <main className="min-h-screen bg-white px-4 pb-28 pt-32 sm:pt-24 font-sans text-[#202124] sm:px-8">
+    <main className="min-h-screen bg-background px-4 pb-28 pt-32 sm:pt-24 font-mono text-foreground sm:px-8">
       <div className="fixed inset-x-0 top-0 z-70">
         <SimulationHeader
           href="/labs/clickfix/captcha-verification"
@@ -81,14 +81,12 @@ function LabDemoFallback() {
         className="mx-auto grid w-full max-w-3xl gap-8 pt-8 sm:pt-12"
       >
         <header className="grid gap-2">
-          <h1 className="text-3xl font-medium tracking-tight sm:text-4xl">
-            One more step
-          </h1>
-          <p className="text-lg text-[#3c4043]">
+          <h1 className="page-title">One more step</h1>
+          <p className="text-sm text-muted-foreground">
             Preparing the educational verification simulation…
           </p>
         </header>
-        <div className="max-w-lg border border-[#d9d9d9] bg-[#f9f9f9] shadow-sm">
+        <div className="max-w-lg border border-[#d9d9d9] bg-[#f9f9f9] text-[#202124] shadow-sm">
           <div className="flex min-h-16 items-center gap-4 px-4">
             <span
               aria-hidden="true"

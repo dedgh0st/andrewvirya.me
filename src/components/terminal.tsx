@@ -81,7 +81,7 @@ export default function Terminal() {
     <dialog
       ref={dialogRef}
       aria-labelledby="terminal-title"
-      className="m-auto w-[min(42rem,calc(100%-2rem))] border border-green-500 bg-black p-4 font-mono text-green-400 backdrop:bg-black/80"
+      className="m-auto w-[min(42rem,calc(100%-2rem))] border border-input bg-background p-4 font-mono text-foreground backdrop:bg-black/80"
       onClose={() => setCommand("")}
     >
       <div className="flex items-start justify-between gap-4">

@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function PasswordToolsPage() {
   return (
     <SiteShell>
-      <section className="space-y-4">
+      <section className="space-y-7">
         <ToolHeading title="Password Tools" />
         <Suspense
           fallback={

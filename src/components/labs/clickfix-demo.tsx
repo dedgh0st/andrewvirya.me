@@ -43,7 +43,7 @@ export default function ClickFixDemo({
   }
 
   return (
-    <main className="min-h-screen bg-white px-4 pb-28 pt-32 sm:pt-24 font-sans text-[#202124] sm:px-8">
+    <main className="min-h-screen bg-background px-4 pb-28 pt-32 sm:pt-24 font-mono text-foreground sm:px-8">
       <div className="fixed inset-x-0 top-0 z-70">
         <SimulationHeader
           href={briefingHref}
@@ -53,15 +53,13 @@ export default function ClickFixDemo({
 
       <section className="mx-auto grid w-full max-w-3xl gap-8 pt-8 sm:pt-12">
         <header className="grid gap-2">
-          <h1 className="text-3xl font-medium tracking-tight sm:text-4xl">
-            One more step
-          </h1>
-          <p className="text-lg text-[#3c4043]">
+          <h1 className="page-title">One more step</h1>
+          <p className="text-sm text-muted-foreground">
             Verify you are human by completing the action below.
           </p>
         </header>
 
-        <div className="max-w-lg border border-[#d9d9d9] bg-[#f9f9f9] shadow-sm">
+        <div className="max-w-lg border border-[#d9d9d9] bg-[#f9f9f9] text-[#202124] shadow-sm">
           <button
             type="button"
             aria-label="Open the educational verification simulation"
@@ -101,11 +99,11 @@ export default function ClickFixDemo({
 
         <section
           aria-labelledby="research-references"
-          className="grid gap-3 border-t border-[#e5e5e5] pt-5"
+          className="grid gap-3 border-t pt-5"
         >
           <h2
             id="research-references"
-            className="text-sm font-semibold text-[#3c4043]"
+            className="text-sm font-semibold text-foreground"
           >
             Research References
           </h2>
@@ -116,7 +114,7 @@ export default function ClickFixDemo({
                   href={reference.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="text-[#b45309] underline underline-offset-4 hover:text-[#7c2d12] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f38020]"
+                  className="text-highlight underline underline-offset-4 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f38020]"
                 >
                   {reference.title}
                 </a>
@@ -208,7 +206,7 @@ export default function ClickFixDemo({
         </div>
       )}
 
-      <aside className="fixed bottom-4 right-4 z-60 w-[calc(100vw-2rem)] max-w-md border border-[#d9d9d9] bg-white shadow-lg">
+      <aside className="fixed bottom-4 right-4 z-60 w-[calc(100vw-2rem)] max-w-md border border-[#d9d9d9] bg-white text-[#202124] shadow-lg">
         <button
           type="button"
           aria-expanded={inspectorOpen}
