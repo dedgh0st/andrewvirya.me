@@ -250,3 +250,131 @@ test("media links stay usable even when Medium is offline", async (t) => {
     assert.ok(title);
   }
 });
+
+const writeups = [
+  { slug: "hotel-booking", findings: 3, shots: 5 },
+  { slug: "corporate-access", findings: 2, shots: 2 },
+  { slug: "university-xss", findings: 1, shots: 2 },
+];
+
+async function checkLayout(page) {
+  for (const width of [320, 390, 768, 820, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    assert.ok(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+      `${page.url()} overflows at ${width}px`,
+    );
+  }
+}
+
+test("writeups index opens separate articles and preserves old links", async (t) => {
+  const page = await open(t, "/writeups");
+  assert.equal(await page.locator("main article").count(), writeups.length);
+  assert.equal(await page.locator("main figure").count(), 0);
+  await checkLayout(page);
+  const sitemap = await (await page.request.get("/sitemap.xml")).text();
+  for (const { slug } of writeups) {
+    const href = `/writeups/${slug}`;
+    assert.ok(sitemap.includes(href));
+    const link = page.locator(`main a[href="${href}"]`);
+    await link.locator("img").evaluate((img) => img.decode());
+    await link.click();
+    await page.waitForURL(`**${href}`);
+    await page.getByRole("link", { name: "All writeups" }).click();
+    await page.waitForURL("**/writeups");
+  }
+  await page.goto("/writeups#corporate-access");
+  await page.waitForURL("**/writeups/corporate-access");
+  await page.getByRole("link", { name: /Next writeup/ }).click();
+  await page.waitForURL("**/writeups/university-xss");
+});
+
+for (const { slug, findings, shots } of writeups) {
+  test(`writeup ${slug} has a methodology and enlarges only redacted images`, async (t) => {
+    const page = await open(t, `/writeups/${slug}`);
+    assert.equal(
+      await page.locator('.site-nav a[aria-current="page"]').innerText(),
+      "/writeups",
+    );
+    assert.equal(await page.locator("main article").count(), 1);
+    const method = page.getByRole("region", { name: "Methodology" });
+    assert.equal(await method.getByRole("listitem").count(), 3);
+    assert.equal(
+      await page.locator("article section:has(> div > figure)").count(),
+      findings,
+    );
+    await checkLayout(page);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.getByRole("link", { name: "Findings", exact: true }).click();
+    await page.waitForURL("**#findings");
+    const buttons = page.getByRole("button", { name: /^Enlarge evidence/ });
+    assert.equal(await buttons.count(), shots);
+    for (const button of await buttons.all()) {
+      await button.scrollIntoViewIfNeeded();
+      const thumb = button.locator("img");
+      await thumb.evaluate((img) => img.decode());
+      const thumbnailSrc = await thumb.getAttribute("src");
+      await button.click();
+      const viewer = page.getByRole("dialog");
+      await viewer.waitFor();
+      const full = viewer.locator("img");
+      await full.evaluate((img) => img.decode());
+      assert.equal(await full.getAttribute("src"), thumbnailSrc);
+      await page.keyboard.press("Escape");
+      await viewer.waitFor({ state: "hidden" });
+    }
+  });
+}
+
+test("quick navigation opens a writeup and copy link skips the section hash", async (t) => {
+  const page = await open(t, "/writeups");
+  await page.getByRole("button", { name: "Switch to light mode" }).click();
+  await page.getByRole("button", { name: "Quick navigation" }).click();
+  const search = page.getByRole("combobox");
+  await search.fill("university");
+  await search.press("Enter");
+  await page.waitForURL("**/writeups/university-xss");
+  await page.getByRole("button", { name: "Switch to dark mode" }).waitFor();
+  await page.getByRole("link", { name: "Retest plan", exact: true }).click();
+  await page.waitForURL("**#retest");
+  // Keep browser tests from writing to the system clipboard.
+  await page.evaluate(() => {
+    Object.defineProperty(navigator, "clipboard", {
+      value: {
+        async writeText(value) {
+          window.copiedLink = value;
+        },
+      },
+    });
+  });
+  await page.getByRole("button", { name: "Copy link" }).click();
+  await page.getByRole("button", { name: "Copied", exact: true }).waitFor();
+  assert.equal(
+    await page.evaluate(() => window.copiedLink),
+    new URL("/writeups/university-xss", baseURL).href,
+  );
+});
+
+test("writeups use IDR and defer integrations until needed", async (t) => {
+  const page = await open(t, "/writeups");
+  const hotel = page.getByRole("link", {
+    name: /hotel booking marked paid for IDR 1/,
+  });
+  await hotel.waitFor();
+  const tags = page.locator('script[src*="googletagmanager.com/gtm.js"]');
+  const calendar = page.locator('script[src*="app.cal.com/embed"]');
+  assert.equal(await calendar.count(), 0);
+  assert.equal(await tags.count(), 0);
+  await page.keyboard.press("Tab");
+  await tags.waitFor({ state: "attached" });
+  await hotel.click();
+  await page.waitForURL("**/writeups/hotel-booking");
+  await page.waitForFunction(() => document.title.includes("IDR 1"));
+  assert.match(await page.title(), /IDR 1/);
+  assert.doesNotMatch(await page.locator("main").innerText(), /Rp\s*1/);
+  assert.equal(await calendar.count(), 0);
+  await page.getByRole("link", { name: "~/home" }).click();
+  await calendar.waitFor({ state: "attached" });
+});

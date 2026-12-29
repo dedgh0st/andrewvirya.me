@@ -1,5 +1,6 @@
 import {
   BookOpenTextIcon,
+  FileTextIcon,
   FlaskConicalIcon,
   HouseIcon,
   ImagePlusIcon,
@@ -12,6 +13,7 @@ export const NAVIGATION = [
   { name: "~/home", href: "/", icon: HouseIcon },
   { name: "/whoami", href: "/who-am-i", icon: SquareTerminalIcon },
   { name: "/labs", href: "/labs", icon: FlaskConicalIcon },
+  { name: "/writeups", href: "/writeups", icon: FileTextIcon },
   { name: "/tools", href: "/#tools", icon: WrenchIcon },
   { name: "/writing", href: "/#writing", icon: BookOpenTextIcon },
 ] as const;

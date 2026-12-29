@@ -32,6 +32,8 @@ import {
 } from "@/components/ui/dialog";
 import { NAVIGATION, QUICK_CALL, TOOLS } from "@/data/navigations";
 
+import { WRITEUPS } from "@/data/writeups";
+
 const pages = [
   ...NAVIGATION.map(({ name, href, icon }) => ({
     name: name.replace(/^~?\//, ""),
@@ -39,6 +41,11 @@ const pages = [
     icon,
   })),
   ...TOOLS,
+  ...WRITEUPS.map(({ slug, title }) => ({
+    name: title,
+    href: `/writeups/${slug}`,
+    icon: BookOpenTextIcon,
+  })),
   {
     name: "Generate a password",
     href: "/password-tools?tab=generate",

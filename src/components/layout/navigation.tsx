@@ -27,6 +27,7 @@ export default function Navigation() {
   )
     active = hash === "#tools" ? "/#tools" : "/#writing";
   else if (pathname.startsWith("/labs/")) active = "/labs";
+  else if (pathname.startsWith("/writeups/")) active = "/writeups";
   else if (TOOLS.some((tool) => tool.href === pathname)) active = "/#tools";
 
   return (

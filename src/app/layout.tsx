@@ -1,4 +1,3 @@
-import { GoogleTagManager } from "@next/third-parties/google";
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, JetBrains_Mono } from "next/font/google";
@@ -6,7 +5,7 @@ import { ThemeProvider } from "next-themes";
 import { PROFILE_URLS } from "@/data/socials";
 import "./globals.css";
 import PageTransition from "@/components/page-transition";
-import SiteIntegrations from "@/components/site-integrations";
+import SiteIntegrations, { SiteTags } from "@/components/site-integrations";
 import { Toaster } from "@/components/ui/sonner";
 import { cn } from "@/lib/utils";
 
@@ -72,7 +71,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <SiteIntegrations speedInsights={onVercel} />
           <PageTransition>{children}</PageTransition>
           {onVercel && <Analytics />}
-          <GoogleTagManager gtmId="GTM-TLLMKK2P" />
+          <SiteTags />
           <Toaster position="top-right" richColors />
         </ThemeProvider>
       </body>
