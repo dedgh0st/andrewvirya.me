@@ -378,3 +378,46 @@ test("writeups use IDR and defer integrations until needed", async (t) => {
   await page.getByRole("link", { name: "~/home" }).click();
   await calendar.waitFor({ state: "attached" });
 });
+
+test("homepage previews the latest writeups immediately before media", async (t) => {
+  const page = await open(t, "/");
+  const section = page.locator("#latest-writeups");
+  assert.equal(await page.locator("#latest-writeups + #writing").count(), 1);
+  const entries = section.locator("article a");
+  assert.deepEqual(
+    await entries.evaluateAll((links) => links.map((a) => a.pathname)),
+    writeups.slice(0, 3).map(({ slug }) => `/writeups/${slug}`),
+  );
+  await checkLayout(page);
+  await section.getByRole("link", { name: "View all" }).click();
+  await page.waitForURL("**/writeups");
+});
+
+test("labs and writeups share covers and motion preferences", async (t) => {
+  const page = await open(t, "/labs");
+  for (const path of ["/labs", "/writeups"]) {
+    if (path !== "/labs") await page.goto(path);
+    const cards = page.locator("main article a");
+    assert.equal(await cards.count(), 3);
+    await checkLayout(page);
+    for (const cover of await cards.locator("img").all())
+      await cover.evaluate((img) => img.decode());
+    const cursor = () =>
+      page
+        .locator("main h1")
+        .evaluate((el) => getComputedStyle(el, "::after").animationName);
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    assert.notEqual(await cursor(), "none");
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    assert.equal(await cursor(), "none");
+    const nav = page.locator(".site-nav");
+    const other = nav.getByText("/whoami");
+    await other.hover();
+    assert.notEqual(
+      await other.evaluate((el) => getComputedStyle(el).color),
+      await nav
+        .locator("[aria-current]")
+        .evaluate((el) => getComputedStyle(el).color),
+    );
+  }
+});

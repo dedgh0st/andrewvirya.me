@@ -77,14 +77,14 @@
   height: 1px;
   background: var(--border);
 }
-.story h2,
+.story :is(h2, h3),
 .chapter h2,
 .next strong {
   font: 650 20px / 1.32 var(--font-heading);
   letter-spacing: -0.052em;
   text-wrap: balance;
 }
-.story h2 {
+.story :is(h2, h3) {
   margin: 7px 0 8px;
 }
 .story p {
@@ -108,7 +108,7 @@
   margin-left: auto;
   color: var(--muted-foreground);
 }
-.story:is(:hover, :focus-visible) :is(h2, .arrow),
+.story:is(:hover, :focus-visible) :is(h2, h3, .arrow),
 .next:is(:hover, :focus-visible) :is(strong, svg),
 .tools > :is(a, button):is(:hover, :focus-visible),
 .contents a:is(:hover, :focus-visible),
@@ -314,7 +314,7 @@
 @media (prefers-reduced-motion: no-preference) {
   .story .cover img,
   .next .cover img,
-  .story h2,
+  .story :is(h2, h3),
   .next strong {
     transition:
       transform 240ms ease,
@@ -352,7 +352,7 @@
   .story {
     gap: 16px;
   }
-  .story h2 {
+  .story :is(h2, h3) {
     font-size: 18px;
   }
   .intro {
@@ -377,7 +377,7 @@
   .story .cover {
     grid-column: 1 / -1;
   }
-  .story h2 {
+  .story :is(h2, h3) {
     font-size: 20px;
   }
   .story p {
@@ -437,5 +437,22 @@
   }
   .stats span {
     gap: 4px;
+  }
+}
+
+.heading aside {
+  margin-top: 20px;
+}
+@media (max-width: 420px) {
+  .category {
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 11px;
+  }
+  .category span:first-child {
+    gap: 6px;
+  }
+  .category span:first-child::after {
+    width: 12px;
   }
 }

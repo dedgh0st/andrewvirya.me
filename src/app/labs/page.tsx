@@ -1,17 +1,9 @@
-import { ClipboardIcon, GitBranchIcon, LayersIcon } from "lucide-react";
 import type { Metadata } from "next";
-import DirectoryLink from "@/components/directory-link";
+import { CatalogHeader, CatalogRow } from "@/components/catalog";
+import styles from "@/components/catalog.module.css";
 import { SafetyNote } from "@/components/labs/labs-header";
 import SiteShell from "@/components/layout/site-shell";
-import { H1, P } from "@/components/typography";
-
 import { LABS } from "@/data/labs";
-
-const labIcons = {
-  clickjacking: LayersIcon,
-  clickfix: ClipboardIcon,
-  "git-exposure": GitBranchIcon,
-};
 
 export const metadata: Metadata = {
   title: "Security Labs | andrewvirya.me",
@@ -19,33 +11,49 @@ export const metadata: Metadata = {
     "Benign security awareness simulations and defensive research labs.",
 };
 
+const previews = {
+  clickjacking: [
+    "Clickjacking and hidden controls",
+    "See how a click can land on a hidden control and how browser framing protections help.",
+  ],
+  clickfix: [
+    "ClickFix and fake verification",
+    "Learn to recognize a fake human verification prompt and practice responding safely.",
+  ],
+  "git-exposure": [
+    "Exposed Git files at Citrus Market",
+    "Explore a training repository and see why old versions of website files can expose private data.",
+  ],
+};
+
 export default function LabsPage() {
   return (
     <SiteShell>
-      <section className="grid gap-6">
-        <header className="space-y-4">
-          <H1>Security Labs</H1>
-          <P className="text-muted-foreground">
-            Explore safe, isolated demonstrations of techniques seen in the
-            wild, alongside practical defensive guidance.
-          </P>
-        </header>
-        <SafetyNote title="Educational simulations only">
-          These labs contain no malicious payloads or remote-access behavior.
-          This site never executes commands on your device.
-        </SafetyNote>
-        <div>
-          {LABS.map((lab) => (
-            <DirectoryLink
-              key={lab.labSlug}
-              icon={labIcons[lab.vulnSlug]}
-              href={`/labs/${lab.vulnSlug}/${lab.labSlug}`}
-              title={lab.title}
-              category={lab.category}
-              description={lab.summary}
+      <section className={styles.index} aria-label="Security labs">
+        <CatalogHeader
+          title="Security Labs"
+          description="Explore browser security, social engineering and data exposure in isolated training environments."
+        >
+          <SafetyNote title="Educational simulations only">
+            These labs contain no malicious payloads or remote-access behavior.
+            This site never executes commands on your device.
+          </SafetyNote>
+        </CatalogHeader>
+        {LABS.map(({ vulnSlug, labSlug, category }, index) => {
+          const [title, summary] = previews[vulnSlug];
+          return (
+            <CatalogRow
+              key={labSlug}
+              section="labs"
+              index={index}
+              slug={vulnSlug}
+              href={`/labs/${vulnSlug}/${labSlug}`}
+              title={title}
+              category={category.split(" / ")[0]}
+              summary={summary}
             />
-          ))}
-        </div>
+          );
+        })}
       </section>
     </SiteShell>
   );

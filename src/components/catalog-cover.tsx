@@ -1,18 +1,19 @@
 import Image from "next/image";
-import type { WriteupSlug } from "@/data/writeups";
-import styles from "./writeups.module.css";
+import styles from "./catalog.module.css";
 
 export default function Cover({
   slug,
+  section = "writeups",
   eager = false,
 }: {
-  slug: WriteupSlug;
+  slug: string;
+  section?: "labs" | "writeups";
   eager?: boolean;
 }) {
   return (
     <div className={styles.cover}>
       <Image
-        src={`/writeups/${slug}.png`}
+        src={`/${section}/${slug}.png`}
         width={480}
         height={300}
         alt=""

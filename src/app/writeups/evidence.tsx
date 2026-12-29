@@ -1,5 +1,6 @@
 import { XIcon, ZoomInIcon } from "lucide-react";
 import Image, { type StaticImageData } from "next/image";
+import styles from "@/components/catalog.module.css";
 import {
   Dialog,
   DialogClose,
@@ -17,7 +18,6 @@ import paid from "./evidence/paid.png";
 import pending from "./evidence/pending.png";
 import receipt from "./evidence/receipt.png";
 import repository from "./evidence/repository.png";
-import styles from "./writeups.module.css";
 
 export type Exhibit = {
   image: StaticImageData;

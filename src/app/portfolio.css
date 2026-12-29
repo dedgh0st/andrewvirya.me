@@ -48,8 +48,10 @@
   place-items: center;
   height: 44px;
 }
+.site-nav a:not([aria-current]):is(:hover, :focus-visible) {
+  color: var(--foreground);
+}
 .site-nav a[aria-current],
-.site-nav a:is(:hover, :focus-visible),
 :is(.quick-trigger, .theme-switch, .outbound, .forward-link, .back-link):is(
     :hover,
     :focus-visible

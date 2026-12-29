@@ -3,12 +3,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import styles from "@/components/catalog.module.css";
+import Cover from "@/components/catalog-cover";
 import SiteShell from "@/components/layout/site-shell";
 import { getWriteup, WRITEUPS } from "@/data/writeups";
-import Cover from "../cover";
 import { Evidence } from "../evidence";
 import { studies } from "../studies";
-import styles from "../writeups.module.css";
 import CopyLink from "./copy-link";
 
 type Props = { params: Promise<{ slug: string }> };
