@@ -35,6 +35,9 @@ test("section headings keep the root marker and icons stay decorative", async (t
     assert.equal(await marker.textContent(), "#");
     assert.ok(await marker.isVisible());
   }
+  const kira = page.locator("#tools h3").filter({ hasText: "Kira" });
+  assert.equal(await kira.locator("span").innerText(), "under development");
+  assert.equal(await kira.locator("svg, img").count(), 0);
   const icons = page.locator(".roles svg, #tools svg.directory-icon");
   assert.equal(await icons.count(), 5);
   assert.ok(

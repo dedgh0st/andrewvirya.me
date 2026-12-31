@@ -269,7 +269,7 @@
   margin-top: 8px;
 }
 .post:is(:hover, :focus-visible) h3,
-.directory-link:is(:hover, :focus-visible) :is(h2, h3) {
+a.directory-link:is(:hover, :focus-visible) :is(h2, h3) {
   color: var(--highlight);
 }
 .directory-link {
@@ -286,6 +286,23 @@
   align-items: center;
   gap: 12px;
   justify-content: space-between;
+}
+.directory-link.upcoming-tool {
+  display: block;
+  padding-left: 30px;
+}
+.upcoming-tool h3 {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 8px;
+}
+.upcoming-tool h3 span {
+  border-radius: 999px;
+  padding: 2px 9px;
+  background: #fde047;
+  color: #422006;
+  font: 500 12px / 1.4 var(--font-geist-mono);
+  letter-spacing: normal;
 }
 .profile-links a,
 .cert-list summary {
